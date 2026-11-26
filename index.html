@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bits and Bobbins – Customer Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E9EFF1; --card:#FFFFFF; --ink:#1E3A44; --muted:#5A7078;
+  --teal:#1F5C6B; --red:#C8463B; --gold:#E2A92B; --stitch:#C8463B;
+  --field:#F4F8F9; --line:#C9D6DA; --onteal:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#13242A; --card:#1B323A; --ink:#EAF1F3; --muted:#A3B8BF;
+    --teal:#4FA3B5; --red:#E8675C; --gold:#F0BC4A; --stitch:#E8675C;
+    --field:#142930; --line:#34535D; --onteal:#0F2026;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#13242A; --card:#1B323A; --ink:#EAF1F3; --muted:#A3B8BF;
+  --teal:#4FA3B5; --red:#E8675C; --gold:#F0BC4A; --stitch:#E8675C;
+  --field:#142930; --line:#34535D; --onteal:#0F2026;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55}
+.wrap{max-width:40rem;margin:0 auto;padding:2rem 1.1rem 3rem}
+h1,h2,legend{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif}
+header{text-align:left;margin-bottom:1.6rem}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand svg{flex:none}
+h1{font-size:clamp(2.1rem,8vw,3rem);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{margin:.8rem 0 0;color:var(--muted);max-width:34rem}
+.card{background:var(--card);border-radius:18px;padding:1.5rem 1.25rem;position:relative;margin-top:1.2rem}
+.card.stitched{outline:2.5px dashed var(--stitch);outline-offset:-10px}
+.card.stitched{padding:2rem 1.7rem}
+fieldset{border:0;padding:0;margin:0 0 1.4rem}
+legend,label.q{display:block;font-weight:700;font-size:1.1rem;margin-bottom:.45rem;padding:0}
+.hint{font-weight:400;color:var(--muted);font-family:"Nunito",sans-serif;font-size:.95rem}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:.7rem .8rem}
+textarea{min-height:6.5rem;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.pick input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.stars{display:flex;gap:.25rem}
+.stars button{background:none;border:0;padding:.1rem;cursor:pointer;font-size:2.4rem;line-height:1;color:var(--line)}
+.stars button.on{color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.pick{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pick span{display:inline-block;padding:.5rem 1rem;border:1.5px solid var(--line);border-radius:999px;background:var(--field);font-weight:600}
+.pick input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+.submit{width:100%;font:inherit;font-weight:700;font-size:1.1rem;background:var(--red);color:#fff;border:0;border-radius:12px;padding:.9rem 1rem;cursor:pointer}
+.submit[disabled]{opacity:.6;cursor:default}
+.err{color:var(--red);font-weight:600;margin:.6rem 0 0;min-height:1.4em}
+.thanks{text-align:center;padding:1rem 0}
+.thanks h2{font-size:1.8rem;margin:.5rem 0}
+.thanks p{color:var(--muted);margin:.3rem 0}
+.hidden{display:none}
+footer{margin-top:1.6rem;color:var(--muted);font-size:.9rem}
+.resp{border-top:1.5px dashed var(--line);padding:.9rem 0}
+.resp:first-of-type{border-top:0}
+.resp .meta{color:var(--muted);font-size:.9rem}
+.resp .st{color:var(--gold);letter-spacing:.1em}
+.resp p{margin:.3rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+        <rect x="9" y="6" width="36" height="7" rx="2" fill="#1F5C6B"/>
+        <rect x="9" y="41" width="36" height="7" rx="2" fill="#1F5C6B"/>
+        <rect x="13" y="13" width="28" height="28" fill="#C8463B"/>
+        <path d="M13 20h28M13 27h28M13 34h28" stroke="#E2A92B" stroke-width="2" opacity=".7"/>
+      </svg>
+      <h1>Bits and Bobbins</h1>
+    </div>
+    <p class="sub">Thanks for shopping with us. We’re a school Young Enterprise team, and your feedback helps us make our products and service better.</p>
+  </header>
+
+  <main>
+    <div class="card stitched" id="formCard">
+      <form id="form" novalidate>
+        <fieldset>
+          <label class="q" for="product">What did you buy? <span class="hint">(optional)</span></label>
+          <input type="text" id="product" maxlength="120" autocomplete="off">
+        </fieldset>
+
+        <fieldset>
+          <legend>How would you rate your experience?</legend>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Rating out of 5"></div>
+        </fieldset>
+
+        <fieldset>
+          <label class="q" for="good">What did you like?</label>
+          <textarea id="good" maxlength="800"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <label class="q" for="better">What could we improve?</label>
+          <textarea id="better" maxlength="800"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Would you recommend us to a friend?</legend>
+          <div class="row">
+            <label class="pick"><input type="radio" name="rec" value="Yes"><span>Yes</span></label>
+            <label class="pick"><input type="radio" name="rec" value="Maybe"><span>Maybe</span></label>
+            <label class="pick"><input type="radio" name="rec" value="No"><span>No</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <label class="q" for="name">Your name <span class="hint">(optional)</span></label>
+          <input type="text" id="name" maxlength="60" autocomplete="given-name">
+        </fieldset>
+
+        <button class="submit" type="submit" id="send">Send feedback</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="thanks hidden" id="thanks">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#1F5C6B"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Thank you!</h2>
+        <p>Your email app should have opened with your feedback ready to send. Press send there to finish.</p>
+        <p>Nothing opened? Email us at <a href="mailto:bitsandbobbinsye@gmail.com" style="color:var(--teal)">bitsandbobbinsye@gmail.com</a> or copy your feedback below.</p>
+        <textarea id="copyBox" readonly style="margin-top:.8rem" aria-label="Your feedback text"></textarea>
+        <button type="button" class="submit" id="copyBtn" style="margin-top:.6rem">Copy feedback</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>Bits and Bobbins is a student-run Young Enterprise company.</footer>
+</div>
+
+<script>
+(function(){
+  var TO = 'bitsandbobbinsye@gmail.com';
+  var rating = 0;
+  var starsEl = document.getElementById('stars');
+  var errEl = document.getElementById('err');
+  for (var i = 1; i <= 5; i++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '\u2605';
+      b.setAttribute('role','radio');
+      b.setAttribute('aria-checked','false');
+      b.setAttribute('aria-label', n + (n===1 ? ' star' : ' stars'));
+      b.addEventListener('click', function(){ rating = n; paint(); });
+      starsEl.appendChild(b);
+    })(i);
+  }
+  function paint(){
+    Array.prototype.forEach.call(starsEl.children, function(b, idx){
+      b.classList.toggle('on', idx < rating);
+      b.setAttribute('aria-checked', String(idx + 1 === rating));
+    });
+  }
+  function val(id){ return document.getElementById(id).value.trim(); }
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    errEl.textContent = '';
+    if (!rating) { errEl.textContent = 'Choose a star rating before sending.'; return; }
+    var rec = document.querySelector('input[name=rec]:checked');
+    var body = [
+      'Rating: ' + rating + ' out of 5',
+      'Bought: ' + (val('product') || 'Not given'),
+      'Liked: ' + (val('good') || 'Not given'),
+      'Could improve: ' + (val('better') || 'Not given'),
+      'Would recommend: ' + (rec ? rec.value : 'Not given'),
+      'From: ' + (val('name') || 'Anonymous')
+    ].join('\n\n');
+    var subject = 'Bits and Bobbins feedback: ' + rating + ' stars';
+    document.getElementById('form').classList.add('hidden');
+    document.getElementById('thanks').classList.remove('hidden');
+    document.getElementById('copyBox').value = body;
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var box = document.getElementById('copyBox'), btn = this;
+    box.select();
+    try { navigator.clipboard.writeText(box.value).then(function(){ btn.textContent = 'Copied'; }, function(){ document.execCommand('copy'); btn.textContent = 'Copied'; }); }
+    catch(e){ try { document.execCommand('copy'); btn.textContent = 'Copied'; } catch(x){} }
+  });
+})();
+</script>
+</body>
+</html>
